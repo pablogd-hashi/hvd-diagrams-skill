@@ -41,7 +41,7 @@ hvd-diagram/
 │   ├── style.md             content rules, vocabulary, icon map, palette, self-review checklist
 │   ├── spec.md              element parameters, anchor math, grid, commands, warning fixes
 │   └── import.md            Figma and draw.io import, troubleshooting
-├── examples/                the four approved Terraform AI HVP figures, plus a Nomad/Vault dry run
+├── examples/                YAML spec + rendered PNG for the four approved Terraform AI HVP figures, plus a Nomad/Vault dry run
 ├── scripts/
 │   ├── hvd_diagram.py       CLI: build, check, icons
 │   ├── hvd/core.py          palette, text metrics, icons, element geometry -> scene

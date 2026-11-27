@@ -14,7 +14,7 @@ Everything this skill needs is next to this file:
 | `reference/style.md` | Content rules, layout rules, the element vocabulary, icon map, palette, self-review checklist. **Read before drafting.** |
 | `reference/spec.md` | Every element's parameters, anchor math for connectors, the grid, commands, warning fixes. **Read before writing the spec.** |
 | `reference/import.md` | Figma and draw.io import steps and troubleshooting, to pass on with the files. |
-| `examples/*.yaml` | The four approved figures, plus one unreviewed Nomad/Vault dry run. Read the closest one before laying out a new figure. |
+| `examples/*.yaml`, `examples/*.png` | The four approved figures, plus one unreviewed Nomad/Vault dry run, each with its rendered light PNG. Read the closest spec, and look at its PNG, before laying out a new figure. |
 | `scripts/hvd_diagram.py` | The builder (Python 3, PyYAML). |
 | `scripts/render_png.js` | PNG previews (Node + Playwright). |
 | `scripts/preview_drawio.js` | Optional: render a `.drawio` file with mxGraph to check it. |

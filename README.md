@@ -2,13 +2,37 @@
 
 An agent skill that draws HashiCorp Validated Design (HVD) and Validated Pattern (HVP) figures in the approved HVD style. It writes Figma-ready SVG and editable draw.io files, light and dark, from one YAML spec per figure, so the Figma and draw.io versions cannot drift apart.
 
-Usage, inside Claude Code:
+See [Examples](#examples) for what it produces. Usage, inside Claude Code:
 
 ```text
 /hvd-diagram [figma|drawio|both] [light|dark|both] <document and section, or a brief>
 ```
 
 The skill's own documentation is in [`skills/hvd-diagram/README.md`](skills/hvd-diagram/README.md) and [`skills/hvd-diagram/SKILL.md`](skills/hvd-diagram/SKILL.md).
+
+## Examples
+
+Each example is a YAML spec in [`skills/hvd-diagram/examples/`](skills/hvd-diagram/examples/) with its rendered PNG next to it. The skill reads the closest spec before it lays out a new figure; the PNG shows what that spec produces.
+
+**Agent governance architecture** (approved, Terraform AI HVP)
+
+![Agent governance architecture](skills/hvd-diagram/examples/agent-governance-architecture.png)
+
+**Agent change audit evidence** (approved, Terraform AI HVP)
+
+![Agent change audit evidence](skills/hvd-diagram/examples/agent-change-audit-evidence.png)
+
+**Spec-driven workflow with an approval gate** (approved, Terraform AI HVP)
+
+![Spec-driven workflow approval gate](skills/hvd-diagram/examples/spec-driven-workflow-approval-gate.png)
+
+**Spec-driven workflow evaluation** (approved, Terraform AI HVP)
+
+![Spec-driven workflow evaluation](skills/hvd-diagram/examples/spec-driven-workflow-evaluation.png)
+
+**Nomad workload identity to Vault** (dry run on a new figure, not reviewed)
+
+![Nomad workload identity to Vault](skills/hvd-diagram/examples/nomad-vault-workload-identity.png)
 
 ## Install the skill
 
@@ -62,7 +86,7 @@ skills/hvd-diagram/      the skill, as installed
   SKILL.md               instructions the agent follows
   README.md              usage, outputs, and the skill's own layout
   reference/             style rules, spec format, Figma and draw.io import
-  examples/              YAML specs for the approved Terraform AI HVP figures, plus a Nomad/Vault dry run
+  examples/              YAML spec and rendered PNG for each approved Terraform AI HVP figure, plus a Nomad/Vault dry run
   scripts/               hvd_diagram.py CLI and the hvd/ renderer (SVG, draw.io, lint), bundled icons and font metrics
   assets/                Flight icons license
 ```
