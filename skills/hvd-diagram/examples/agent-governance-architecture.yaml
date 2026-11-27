@@ -1,0 +1,80 @@
+# Approved HVD-style figure from the Terraform AI HVPs (rev 2, 2026-11-26). Reproduces the published figure exactly.
+# Elements draw in list order: later elements sit on top, so connectors come before the tiles they touch.
+figure:
+  stem: hvd-terraform-vp-agent-governance-architecture
+  title: 'Figure 1: Reference architecture for agent-authored infrastructure changes'
+  alt: 'Below the agent boundary, the sandbox workflow: inside the agent execution boundary, the agent and the Terraform
+    MCP server; the agent pushes a feature branch and, through the API with its team token, runs plan, policy, apply,
+    and destroy in a sandbox workspace inside the sandbox project, which uses short-lived credentials for the sandbox
+    cloud account. Above the boundary, the environment promotion workflow: a pull request from the feature branch
+    to the dev branch, CI checks, and reviewer approval; the dev, uat, and prod branches drive the development,
+    UAT, and production workspaces in the environment projects; each run goes through plan, policy, run tasks, and
+    apply, an approver confirms the apply, and the run changes the matching cloud account. Promotion merges dev
+    to uat and uat to prod.'
+  width: 1600
+  height: 920
+elements:
+- header: {x: 40, w: 200, label: Review}
+- header: {x: 290, w: 190, label: VCS}
+- header: {x: 530, w: 740, label: HCP Terraform or Terraform Enterprise}
+- header: {x: 1330, w: 230, label: Cloud accounts}
+- container: {name: git-provider, x: 300, y: 84, w: 180, h: 692, icon: git}
+- zone: {name: environment-projects, x: 540, y: 84, w: 720, h: 492, label: Environment projects}
+- conn: {name: merge-uat-prod, pts: [[385, 266], [385, 198]], label: merge, at: [385, 232], dotted: true, from: uat-branch,
+    to: prod-branch}
+- conn: {name: merge-dev-uat, pts: [[385, 416], [385, 348]], label: merge, at: [385, 382], dotted: true, from: dev-branch,
+    to: uat-branch}
+- conn: {name: prod-to-workspace, pts: [[409, 144], [600, 144]], from: prod-branch, to: production-workspace}
+- box: {name: production-workspace, x: 600, y: 116, w: 210, h: 56, label: [Production, workspace]}
+- conn: {name: uat-to-workspace, pts: [[409, 294], [600, 294]], from: uat-branch, to: uat-workspace}
+- box: {name: uat-workspace, x: 600, y: 266, w: 210, h: 56, label: [UAT, workspace]}
+- conn: {name: dev-to-workspace, pts: [[409, 444], [600, 444]], from: dev-branch, to: development-workspace}
+- box: {name: development-workspace, x: 600, y: 416, w: 210, h: 56, label: [Development, workspace]}
+- badge: {x: 505, y: 444, k: 6}
+- conn: {name: workspace-120-to-bus, pts: [[810, 144], [860, 144]], arrow: false, from: production-workspace}
+- conn: {name: workspace-270-to-bus, pts: [[810, 294], [860, 294]], arrow: false, from: uat-workspace}
+- conn: {name: workspace-420-to-bus, pts: [[810, 444], [860, 444]], arrow: false, from: development-workspace}
+- conn: {name: bus-to-pipeline, pts: [[860, 444], [860, 144], [995, 144], [995, 180]], start: false, to: run}
+- cells: {name: run, x: 910, y: 180, w: 170, h: 58, labels: [Plan, Policy, Run tasks, Apply]}
+- badge: {x: 1080, y: 267, k: 7}
+- tile: {name: approver, cx: 1180, y: 359, icon: user, caption: Approver, badge: 8}
+- conn: {name: confirm, pts: [[1156, 383], [1080, 383]], label: confirm, at: [1118, 370], dotted: true, label_anchor: middle,
+    from: approver, to: run}
+- conn: {name: apply-to-accounts, pts: [[995, 412], [995, 520], [1300, 520], [1300, 144], [1426, 144]], from: run,
+    to: prod-account}
+- conn: {name: bus-uat, pts: [[1300, 294], [1426, 294]], start: false, to: uat-account}
+- conn: {name: bus-dev, pts: [[1300, 444], [1426, 444]], start: false, to: dev-account}
+- tile: {name: prod-branch, cx: 385, y: 120, icon: git-branch, caption: prod}
+- tile: {name: prod-account, cx: 1450, y: 120, icon: cloud, caption: Production}
+- tile: {name: uat-branch, cx: 385, y: 270, icon: git-branch, caption: uat}
+- tile: {name: uat-account, cx: 1450, y: 270, icon: cloud, caption: UAT}
+- tile: {name: dev-branch, cx: 385, y: 420, icon: git-branch, caption: dev}
+- tile: {name: dev-account, cx: 1450, y: 420, icon: cloud, caption: Development}
+- tile: {name: reviewer, cx: 140, y: 420, icon: users, caption: Reviewer, badge: 5}
+- conn: {name: approve, pts: [[164, 444], [361, 444]], label: approve, at: [262, 430], dotted: true, label_anchor: middle,
+    from: reviewer, to: dev-branch}
+- tile: {name: ci-checks, cx: 140, y: 536, icon: check-circle, caption: CI checks, badge: 4}
+- conn: {name: checks, pts: [[164, 560], [378, 560]], label: checks, at: [262, 546], dotted: true, label_anchor: middle,
+    from: ci-checks}
+- divider: {name: agent-boundary, y: 620, x1: 30, x2: 1570, above: Environment promotion workflow, below: Sandbox
+      workflow}
+- conn: {name: pull-request, pts: [[385, 676], [385, 496]], label: pull request, at: [385, 600], dotted: true, label_dx: 16,
+    from: feature-branch, to: dev-branch}
+- badge: {x: 385, y: 600, k: 3}
+- tile: {name: feature-branch, cx: 385, y: 680, icon: git-branch, caption: feature}
+- boundary: {name: agent-execution, x: 40, y: 660, w: 200, h: 236, label: Agent execution boundary}
+- tile: {name: agent, cx: 140, y: 690, icon: robot, caption: Agent, badge: 1}
+- tile: {name: terraform-mcp-server, cx: 140, y: 792, icon: plug, caption: [Terraform, MCP server], badge: 1}
+- conn: {name: git-push, pts: [[164, 704], [361, 704]], label: git push, at: [262, 690], label_anchor: middle, from: agent,
+    to: feature-branch}
+- boundary: {name: sandbox-infrastructure, x: 520, y: 660, w: 1050, h: 236, label: Sandbox infrastructure boundary}
+- zone: {name: sandbox-project, x: 560, y: 700, w: 590, h: 160, label: Sandbox project}
+- conn: {name: api, pts: [[164, 728], [270, 728], [270, 800], [600, 800]], label: 'API, team token', at: [435, 786],
+    label_anchor: middle, from: agent, to: sandbox-workspace}
+- box: {name: sandbox-workspace, x: 600, y: 772, w: 210, h: 56, label: [Sandbox, workspace]}
+- badge: {x: 810, y: 772, k: 2}
+- conn: {name: sandbox-to-run, pts: [[810, 800], [860, 800]], start: false, from: sandbox-workspace, to: sandbox-run}
+- cells: {name: sandbox-run, x: 860, y: 772, w: 72, h: 56, labels: [Plan, Policy, Apply, Destroy], horizontal: true}
+- conn: {name: sandbox-credentials, pts: [[1148, 800], [1426, 800]], label: short-lived credentials, at: [1290,
+      786], label_anchor: middle, from: sandbox-run, to: sandbox-account}
+- tile: {name: sandbox-account, cx: 1450, y: 776, icon: cloud, caption: Sandbox}

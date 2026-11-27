@@ -1,0 +1,11 @@
+# APM package manifest. Makes this repository installable with `apm install`.
+# APM deploys skills/hvd-diagram/ (instructions, scripts, icons, examples) as one
+# skill. The consumer picks the tool with --target.
+name: hvd-diagram-skill
+version: 1.0.0
+description: HashiCorp HVD/HVP-style architecture and workflow figures as Figma-ready SVG and editable draw.io, light and dark, from one YAML spec.
+author: Pablo Diaz
+type: skill
+dependencies:
+  apm: []
+  mcp: []

@@ -1,0 +1,49 @@
+# Approved HVD-style figure from the Terraform AI HVPs (rev 2, 2026-11-26). Reproduces the published figure exactly.
+# Elements draw in list order: later elements sit on top, so connectors come before the tiles they touch.
+figure:
+  stem: hvd-terraform-vp-spec-driven-workflow-approval-gate
+  title: 'Figure 1: Spec-driven workflow with a human approval gate'
+  alt: The requester starts the plan command, which opens an issue and a feature branch, asks clarification questions,
+    runs research subagents in parallel, and has a design subagent write the design. The approver approves the design
+    commit. The implement command runs a developer subagent for each checklist item and a validator subagent, with
+    fix rounds back to the developer subagents, then opens a pull request. The research, the design, and the validation
+    report are written to specs/<feature>/.
+  width: 1600
+  height: 450
+elements:
+- tile: {name: requester, cx: 70, y: 120, icon: user, caption: Requester}
+- container: {name: plan-command, x: 170, y: 60, w: 560, h: 220, icon: terminal-screen, label: Plan command}
+- conn: {name: start, pts: [[94, 144], [226, 144]], label: start, at: [160, 130], label_anchor: middle, from: requester,
+    to: issue-and-branch}
+- conn: {name: plan-250, pts: [[274, 144], [346, 144]], from: issue-and-branch, to: clarification}
+- conn: {name: plan-370, pts: [[394, 144], [466, 144]], from: clarification, to: research-subagents}
+- conn: {name: plan-490, pts: [[514, 144], [586, 144]], from: research-subagents, to: design-subagent}
+- tile: {name: issue-and-branch, cx: 250, y: 120, icon: git-branch, caption: [Issue and, feature branch], badge: 1}
+- tile: {name: clarification, cx: 370, y: 120, icon: help, caption: [Clarification, questions], badge: 2}
+- tile: {name: research-subagents, cx: 490, y: 120, icon: robot, caption: [Research, subagents], badge: 3, stacked: true}
+- tile: {name: design-subagent, cx: 610, y: 120, icon: robot, caption: [Design, subagent], badge: 4}
+- tile: {name: design, cx: 830, y: 120, icon: file-text, caption: design.md}
+- conn: {name: commit-design, pts: [[634, 144], [806, 144]], label: commit, at: [720, 130], label_anchor: middle,
+    from: design-subagent, to: design}
+- tile: {name: approver, cx: 830, y: 236, icon: user-check, caption: Approver, badge: 5}
+- conn: {name: approve, pts: [[830, 232], [830, 198]], label: approve, at: [830, 215], dotted: true, label_dx: 10,
+    from: approver, to: design}
+- container: {name: implement-command, x: 930, y: 60, w: 440, h: 220, icon: terminal-screen, label: Implement command}
+- conn: {name: approved-design, pts: [[854, 144], [1006, 144]], label: approved, at: [930, 130], label_anchor: middle,
+    from: design, to: developer-subagents}
+- tile: {name: developer-subagents, cx: 1030, y: 120, icon: robot, caption: [Developer, subagents], badge: 6, stacked: true}
+- conn: {name: dev-to-validator, pts: [[1059, 144], [1166, 144]], from: developer-subagents, to: validator-subagent}
+- tile: {name: validator-subagent, cx: 1190, y: 120, icon: robot, caption: [Validator, subagent], badge: 7}
+- conn: {name: fix-rounds, pts: [[1180, 116], [1180, 92], [1040, 92], [1040, 108]], label: fix rounds, at: [1124,
+      92], label_dx: 0, label_dy: -14, from: validator-subagent}
+- badge: {x: 1110, y: 92, k: 8}
+- conn: {name: open-pr, pts: [[1214, 144], [1430, 144]], from: validator-subagent, to: pull-request}
+- box: {name: pull-request, x: 1430, y: 116, w: 140, h: 56, fill: black, label: Pull request}
+- badge: {x: 1570, y: 116, k: 9}
+- container: {name: specs, x: 170, y: 340, w: 1200, h: 80, icon: folder, label: specs/<feature>/}
+- conn: {name: write-research, pts: [[490, 270], [490, 368]], dotted: true}
+- conn: {name: write-design, pts: [[610, 270], [610, 368]], dotted: true}
+- conn: {name: write-report, pts: [[1190, 270], [1190, 368]], dotted: true}
+- text: {name: research, x: 490, y: 390, s: research, size: 14, color: muted, anchor: middle}
+- text: {name: design, x: 610, y: 390, s: design, size: 14, color: muted, anchor: middle}
+- text: {name: validation report, x: 1190, y: 390, s: validation report, size: 14, color: muted, anchor: middle}

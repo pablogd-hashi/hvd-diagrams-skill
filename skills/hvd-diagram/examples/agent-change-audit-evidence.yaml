@@ -1,0 +1,43 @@
+# Approved HVD-style figure from the Terraform AI HVPs (rev 2, 2026-11-26). Reproduces the published figure exactly.
+# Elements draw in list order: later elements sit on top, so connectors come before the tiles they touch.
+figure:
+  stem: hvd-terraform-vp-agent-change-audit-evidence
+  title: 'Figure 2: Audit evidence for one agent-authored change'
+  alt: 'Four record sources from left to right. The agent environment''s session transcript shows who requested
+    the change and what the agent produced. The session ID, a commit trailer, links it to the Git provider''s commits,
+    reviews, and checks, which show who approved the change. The commit SHA links Git to Terraform run history:
+    plan, policy and run task results, apply confirmation, and state versions. The assumed role links the run to
+    the cloud provider''s API call records, which show what changed in the cloud account.'
+  width: 1600
+  height: 520
+elements:
+- header: {x: 40, w: 280, label: Agent environment}
+- header: {x: 380, w: 300, label: VCS}
+- header: {x: 740, w: 500, label: HCP Terraform or Terraform Enterprise}
+- header: {x: 1300, w: 260, label: Cloud provider}
+- tile: {name: agent, cx: 100, y: 110, icon: robot, caption: Agent}
+- conn: {name: agent-writes-transcript, pts: [[124, 134], [226, 134]], from: agent, to: session-transcript}
+- tile: {name: session-transcript, cx: 250, y: 110, icon: file-text, caption: [Session, transcript]}
+- container: {name: git-provider, x: 400, y: 84, w: 260, h: 150, icon: git}
+- tile: {name: commits, cx: 460, y: 110, icon: git-commit, caption: Commits}
+- tile: {name: reviews, cx: 550, y: 110, icon: users, caption: Reviews}
+- tile: {name: checks, cx: 630, y: 110, icon: check-circle, caption: Checks}
+- conn: {name: session-id, pts: [[274, 134], [436, 134]], label: session ID, at: [355, 152], label_anchor: middle,
+    mono: true, from: session-transcript, to: commits}
+- zone: {name: run-history, x: 760, y: 84, w: 460, h: 330, label: Run history}
+- box: {name: environment-workspace, x: 800, y: 130, w: 170, h: 56, label: [Environment, workspace]}
+- conn: {name: commit-sha, pts: [[660, 158], [800, 158]], label: commit SHA, at: [730, 144], label_anchor: middle,
+    mono: true, from: checks, to: environment-workspace}
+- conn: {name: workspace-to-records, pts: [[970, 158], [1010, 158]], start: false, from: environment-workspace,
+    to: run-records}
+- cells: {name: run-records, x: 1010, y: 130, w: 190, h: 52, labels: [Plan, Policy results, Run task results, Apply
+        confirmation, State versions]}
+- conn: {name: assumed-role, pts: [[1200, 312], [1336, 312]], label: assumed role, at: [1268, 298], label_anchor: middle,
+    mono: true, from: run-records, to: cloud-account}
+- tile: {name: cloud-account, cx: 1360, y: 288, icon: cloud, caption: Cloud account}
+- conn: {name: account-to-records, pts: [[1384, 312], [1466, 312]], from: cloud-account, to: api-call-records}
+- tile: {name: api-call-records, cx: 1490, y: 288, icon: file-text, caption: [API call, records]}
+- footer: {x: 40, w: 280, label: 'Who requested it, what the agent produced', y: 450}
+- footer: {x: 380, w: 300, label: Who approved it, y: 450}
+- footer: {x: 740, w: 500, label: 'Which policies passed, who confirmed the apply', y: 450}
+- footer: {x: 1300, w: 260, label: What changed in the cloud, y: 450}

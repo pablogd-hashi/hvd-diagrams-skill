@@ -1,0 +1,31 @@
+# Dry run of the skill on a new figure (Nomad workload identity to Vault). Not reviewed by Pablo:
+# use it as a non-Terraform layout example, not as approved content.
+figure:
+  stem: hvd-nomad-vault-workload-identity
+  title: "Figure 1: Nomad workloads read Vault secrets with workload identity"
+  alt: >-
+    An operator submits a job to the Nomad server. The Nomad server signs a workload identity for the
+    task. The task logs in to the Vault JWT auth method with that identity, and Vault returns a token
+    scoped by the role's policies. The task reads a secret from the database secrets engine, which
+    issues dynamic credentials in the database.
+  width: 1600
+  height: 440
+elements:
+  - header: {x: 40, w: 160, label: Operator}
+  - header: {x: 260, w: 480, label: Nomad}
+  - header: {x: 840, w: 320, label: Vault}
+  - header: {x: 1360, w: 200, label: Database}
+  - container: {name: nomad-cluster, x: 270, y: 100, w: 470, h: 300, icon: nomad, label: Nomad cluster}
+  - container: {name: vault-cluster, x: 850, y: 100, w: 300, h: 300, icon: vault, label: Vault cluster}
+  - conn: {name: job-run, pts: [[144, 164], [356, 164]], label: job run, at: [250, 150], label_anchor: middle, from: operator, to: nomad-server}
+  - conn: {name: identity, pts: [[404, 164], [596, 164]], label: identity, at: [500, 150], label_anchor: middle, from: nomad-server, to: task}
+  - conn: {name: jwt-login, pts: [[644, 164], [916, 164]], label: JWT login, at: [830, 150], label_anchor: middle, from: task, to: jwt-auth}
+  - badge: {x: 760, y: 164, k: 3}
+  - conn: {name: read-secret, pts: [[620, 222], [620, 314], [916, 314]], label: read secret, at: [770, 300], label_anchor: middle, from: task, to: database-secrets}
+  - conn: {name: dynamic-credentials, pts: [[964, 314], [1436, 314]], label: dynamic credentials, at: [1250, 300], label_anchor: middle, from: database-secrets, to: database}
+  - tile: {name: operator, cx: 120, y: 140, icon: user, caption: Operator, badge: 1}
+  - tile: {name: nomad-server, cx: 380, y: 140, icon: server, caption: [Nomad, server], badge: 2}
+  - tile: {name: task, cx: 620, y: 140, icon: docker, caption: Task}
+  - tile: {name: jwt-auth, cx: 940, y: 140, icon: key, caption: JWT auth, badge: 4}
+  - tile: {name: database-secrets, cx: 940, y: 290, icon: database, caption: [Database, secrets], badge: 5}
+  - tile: {name: database, cx: 1460, y: 290, icon: database, caption: Database, badge: 6}

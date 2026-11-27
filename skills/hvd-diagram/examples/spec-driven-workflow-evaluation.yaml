@@ -1,0 +1,37 @@
+# Approved HVD-style figure from the Terraform AI HVPs (rev 2, 2026-11-26). Reproduces the published figure exactly.
+# Elements draw in list order: later elements sit on top, so connectors come before the tiles they touch.
+figure:
+  stem: hvd-terraform-vp-spec-driven-workflow-evaluation
+  title: 'Figure 2: Evaluation of the agent workflow on a fixed set of cases'
+  alt: 'Each case runs in isolation: configure sandbox teardown, create a throwaway repository, run the plan and
+    implement commands headlessly, collect the results, and delete the repository. Grading runs the deterministic
+    checks first, then an independent judge, and the case passes only if it meets the pass criteria. Each run records
+    time and cost, scores per dimension, self-score drift, and the judge model. The evaluation repeats after a change
+    to the kit, the model, or the agent version.'
+  width: 1600
+  height: 450
+elements:
+- header: {x: 40, w: 660, label: 'Each case, in isolation'}
+- header: {x: 760, w: 280, label: Grade}
+- header: {x: 1100, w: 460, label: Record}
+- conn: {name: run-100, pts: [[124, 144], [216, 144]], from: sandbox-teardown, to: throwaway-repository}
+- conn: {name: run-240, pts: [[264, 144], [356, 144]], from: throwaway-repository, to: headless-run}
+- conn: {name: run-380, pts: [[404, 144], [496, 144]], from: headless-run, to: collect-results}
+- conn: {name: run-520, pts: [[544, 144], [636, 144]], from: collect-results, to: delete-repository}
+- tile: {name: sandbox-teardown, cx: 100, y: 120, icon: trash, caption: [Sandbox, teardown], badge: 1}
+- tile: {name: throwaway-repository, cx: 240, y: 120, icon: git-repo, caption: [Throwaway, repository], badge: 2}
+- tile: {name: headless-run, cx: 380, y: 120, icon: terminal-screen, caption: [Headless, run], badge: 3}
+- tile: {name: collect-results, cx: 520, y: 120, icon: download, caption: [Collect, results], badge: 4}
+- tile: {name: delete-repository, cx: 660, y: 120, icon: trash, caption: [Delete, repository], badge: 5}
+- conn: {name: results, pts: [[520, 272], [520, 292], [740, 292], [740, 144], [780, 144]], label: results, at: [
+      630, 278], label_anchor: middle, to: grade}
+- cells: {name: grade, x: 780, y: 116, w: 240, h: 56, labels: [Deterministic checks, Independent judge, Pass criteria]}
+- conn: {name: scores, pts: [[1020, 144], [1120, 144]], label: result, at: [1070, 130], label_anchor: middle, from: grade}
+- container: {name: run-record, x: 1120, y: 90, w: 440, h: 160, icon: history, label: Per run}
+- tile: {name: time, cx: 1190, y: 120, icon: clock, caption: [Time, and cost]}
+- tile: {name: scores, cx: 1290, y: 120, icon: bar-chart, caption: Scores}
+- tile: {name: self-score, cx: 1390, y: 120, icon: sync, caption: [Self-score, drift]}
+- tile: {name: judge, cx: 1490, y: 120, icon: tag, caption: [Judge, model]}
+- conn: {name: repeat, pts: [[1340, 250], [1340, 370], [100, 370], [100, 280]], dotted: true}
+- text: {name: 'Repeat after a change to the kit, model, or agent version', x: 720, y: 392, s: 'Repeat after a change
+      to the kit, model, or agent version', size: 14, color: muted, anchor: middle}
